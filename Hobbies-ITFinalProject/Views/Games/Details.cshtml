@@ -1,0 +1,61 @@
+﻿@model Game
+@{
+    ViewData["Title"] = Model.Title;
+    var avg = Model.Reviews.Any() ? Model.Reviews.Average(r => r.Rating).ToString("0.0") : "–";
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Games</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        @if (Model.ImageFileName is not null)
+        {
+            <img src="@Url.Content($"~/images/games/{Model.ImageFileName}")" class="img-fluid rounded shadow-sm mb-3" alt="@Model.Title" />
+        }
+        <h1>@Model.Title</h1>
+        <p class="lead">@Model.Summary</p>
+        @if (Model.FeaturedBy is not null)
+        {
+            <p class="text-muted"><i class="bi bi-person-heart"></i> Picked by @Model.FeaturedBy.Name</p>
+        }
+        <h2 class="h4 mt-4">Why we love it</h2>
+        <p>@Model.WhyWeLoveIt</p>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-5">Developer</dt>
+                    <dd class="col-7">@Model.Developer?.Name</dd>
+                    <dt class="col-5">Genre</dt>
+                    <dd class="col-7">@Model.Genre?.Name</dd>
+                    <dt class="col-5">Released</dt>
+                    <dd class="col-7">@Model.ReleaseYear</dd>
+                    <dt class="col-5">Our rating</dt>
+                    <dd class="col-7"><i class="bi bi-star-fill text-warning"></i> @avg / 10</dd>
+                </dl>
+            </div>
+        </div>
+
+        <h2 class="h5">Our reviews</h2>
+        @foreach (var r in Model.Reviews)
+        {
+            <div class="card mb-2">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <strong>@r.Member?.Name</strong>
+                        <span class="badge text-bg-primary">@r.Rating/10</span>
+                    </div>
+                    <small class="text-muted">@r.HoursPlayed hours played</small>
+                    <p class="mb-0 mt-2">@r.Comment</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>
