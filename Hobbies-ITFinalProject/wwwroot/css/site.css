@@ -29,3 +29,36 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+:root {
+    --pp-dark: #1b1d36;
+    --pp-accent: #8b6cff;
+    --pp-light: #f1f0f7;
+}
+
+.site-navbar {
+    background-color: var(--pp-dark);
+}
+
+.site-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.site-navbar .nav-link.active {
+    color: var(--pp-accent) !important;
+}
+
+@media (min-width: 768px) {
+    .hover-dropdown:hover > .dropdown-menu {
+        display: block;
+        margin-top: 0;
+    }
+}
+
+.site-footer {
+    background-color: var(--pp-dark);
+    color: var(--pp-light);
+    padding: 1rem 0;
+    margin-top: 3rem;
+}
