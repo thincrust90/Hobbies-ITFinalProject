@@ -9,7 +9,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - 2026 Video Game Reviews ; </title>
+    <title>@ViewData["Title"] - 2026 Video Game Reviews</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -38,17 +38,14 @@
                             <a class="nav-link dropdown-toggle @Active("Games")" href="#" role="button"
                                data-bs-toggle="dropdown" aria-expanded="false">Games</a>
                             <ul class="dropdown-menu dropdown-menu-dark">
-                                <li><a class="dropdown-item" asp-controller="Games" asp-action="Index">All our picks</a></li>
-                                <li><hr class="dropdown-divider" /></li>
                                 <li><a class="dropdown-item" asp-controller="Games" asp-action="Details" asp-route-id="game-one">Game One</a></li>
                                 <li><a class="dropdown-item" asp-controller="Games" asp-action="Details" asp-route-id="game-two">Game Two</a></li>
                                 <li><a class="dropdown-item" asp-controller="Games" asp-action="Details" asp-route-id="game-three">Game Three</a></li>
                                 <li><a class="dropdown-item" asp-controller="Games" asp-action="Details" asp-route-id="game-four">Game Four</a></li>
                             </ul>
                         </li>
-                        <li class="nav-item"><a class="nav-link text-dark" asp-controller="Games" asp-action="Index">Games</a></li>
-                        <li class="nav-item"><a class="nav-link text-dark" asp-controller="Reviews" asp-action="Index">Reviews</a></li>
-                        <li class="nav-item"><a class="nav-link text-dark" asp-controller="Home" asp-action="About">About</a></li>
+                        <li class="nav-item"><a class="nav-link @Active("Reviews")" asp-controller="Reviews" asp-action="Index">Reviews</a></li>
+                        <li class="nav-item"><a class="nav-link @Active("Home", "About")" asp-controller="Home" asp-action="About">About</a></li>
                     </ul>
                 </div>
             </div>
@@ -83,7 +80,7 @@
 
     <footer class="site-footer">
         <div class="container">
-            &copy; 2026 - 2026 Video Game Reviews ; - A video game hobby site
+            &copy; 2026 Aneesh &amp; Alex - A video game hobby site
         </div>
     </footer>
 
