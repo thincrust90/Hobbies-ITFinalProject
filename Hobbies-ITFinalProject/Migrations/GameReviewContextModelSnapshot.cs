@@ -174,7 +174,7 @@ namespace Hobbies_ITFinalProject.Migrations
                         new
                         {
                             Id = 2,
-                            Name = "Teammate"
+                            Name = "Alex"
                         });
                 });
 

@@ -9,7 +9,7 @@ public static class SeedData
     {
         mb.Entity<Member>().HasData(
             new Member { Id = 1, Name = "Aneesh" },
-            new Member { Id = 2, Name = "Teammate" });
+            new Member { Id = 2, Name = "Alex" });
 
         mb.Entity<Developer>().HasData(
             new Developer { Id = 1, Name = "Studio A", Country = "Japan" });
