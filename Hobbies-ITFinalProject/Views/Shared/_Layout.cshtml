@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Hobbies_ITFinalProject</title>
+    <title>@ViewData["Title"] - Pixel &amp; Play</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -11,37 +11,89 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Hobbies_ITFinalProject</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-md navbar-dark site-navbar">
+            <div class="container">
+                <a class="navbar-brand site-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    Pixel &amp; Play
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <button class="btn nav-link nav-menu-btn" type="button"
+                                    data-bs-toggle="offcanvas" data-bs-target="#siteMenu" aria-controls="siteMenu">
+                                &#9776; Menu
+                            </button>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+
+                   
+                        <li class="nav-item dropdown hover-dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="reviewsDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">Reviews</a>
+                            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="reviewsDropdown">
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Review1">Game Review 1</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Review2">Game Review 2</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Review3">Game Review 3</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Review4">Game Review 4</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- 4. ABOUT -->
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="About">About</a>
+                        </li>
+
+                      
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Database">Database</a>
                         </li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
+
+  
+    <div class="offcanvas offcanvas-start site-offcanvas" tabindex="-1" id="siteMenu" aria-labelledby="siteMenuLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="siteMenuLabel">Site Menu</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action" asp-controller="Home" asp-action="Index">Home</a>
+                <span class="list-group-item menu-heading">Reviews</span>
+                <a class="list-group-item list-group-item-action ps-4" asp-controller="Home" asp-action="Review1">Game Review 1</a>
+                <a class="list-group-item list-group-item-action ps-4" asp-controller="Home" asp-action="Review2">Game Review 2</a>
+                <a class="list-group-item list-group-item-action ps-4" asp-controller="Home" asp-action="Review3">Game Review 3</a>
+                <a class="list-group-item list-group-item-action ps-4" asp-controller="Home" asp-action="Review4">Game Review 4</a>
+                <a class="list-group-item list-group-item-action" asp-controller="Home" asp-action="About">About</a>
+                <a class="list-group-item list-group-item-action" asp-controller="Home" asp-action="Database">Database</a>
+            </div>
+        </div>
+    </div>
+
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="site-footer">
         <div class="container">
-            &copy; 2026 - Hobbies_ITFinalProject - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - Pixel &amp; Play - A video game hobby site
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
