@@ -40,6 +40,9 @@ namespace Hobbies_ITFinalProject.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Name")
+                        .IsUnique();
+
                     b.ToTable("Developers");
 
                     b.HasData(
@@ -103,6 +106,9 @@ namespace Hobbies_ITFinalProject.Migrations
                     b.HasIndex("GenreId");
 
                     b.HasIndex("Slug")
+                        .IsUnique();
+
+                    b.HasIndex("Title")
                         .IsUnique();
 
                     b.ToTable("Games");
@@ -173,6 +179,9 @@ namespace Hobbies_ITFinalProject.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Name")
+                        .IsUnique();
+
                     b.ToTable("Genres");
 
                     b.HasData(
@@ -237,6 +246,9 @@ namespace Hobbies_ITFinalProject.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Members");
 

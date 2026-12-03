@@ -1,4 +1,5 @@
-﻿using Hobbies_ITFinalProject.Data;
+﻿using System.Text.RegularExpressions;
+using Hobbies_ITFinalProject.Data;
 using Hobbies_ITFinalProject.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -30,20 +31,20 @@ namespace Hobbies_ITFinalProject.Controllers
 
         public async Task<IActionResult> Create()
         {
-            await PopulateDropdownsAsync();
-            return View(new Review { Rating = 5 });
+            await PopulateSuggestionsAsync();
+            return View(new ReviewFormViewModel());
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("GameId,MemberId,Rating,HoursPlayed,Comment")] Review review)
+        public async Task<IActionResult> Create(ReviewFormViewModel form)
         {
-            await CheckForDuplicateAsync(review);
+            var review = new Review();
 
-            if (!ModelState.IsValid)
+            if (!await TryApplyFormAsync(review, form))
             {
-                await PopulateDropdownsAsync(review);
-                return View(review);
+                await PopulateSuggestionsAsync();
+                return View(form);
             }
 
             _db.Reviews.Add(review);
@@ -55,29 +56,43 @@ namespace Hobbies_ITFinalProject.Controllers
 
         public async Task<IActionResult> Edit(int id)
         {
-            var review = await _db.Reviews.FindAsync(id);
+            var review = await _db.Reviews
+                .Include(r => r.Game)
+                .Include(r => r.Member)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(r => r.Id == id);
+
             if (review is null) return NotFound();
 
-            await PopulateDropdownsAsync(review);
-            return View(review);
+            var form = new ReviewFormViewModel
+            {
+                Id = review.Id,
+                GameTitle = review.Game?.Title ?? "",
+                ReviewerName = review.Member?.Name ?? "",
+                Rating = review.Rating,
+                HoursPlayed = review.HoursPlayed,
+                Comment = review.Comment
+            };
+
+            await PopulateSuggestionsAsync();
+            return View(form);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,GameId,MemberId,Rating,HoursPlayed,Comment")] Review review)
+        public async Task<IActionResult> Edit(int id, ReviewFormViewModel form)
         {
-            if (id != review.Id) return BadRequest();
-            if (!await _db.Reviews.AnyAsync(r => r.Id == id)) return NotFound();
+            if (id != form.Id) return BadRequest();
 
-            await CheckForDuplicateAsync(review);
+            var review = await _db.Reviews.FindAsync(id);
+            if (review is null) return NotFound();
 
-            if (!ModelState.IsValid)
+            if (!await TryApplyFormAsync(review, form))
             {
-                await PopulateDropdownsAsync(review);
-                return View(review);
+                await PopulateSuggestionsAsync();
+                return View(form);
             }
 
-            _db.Reviews.Update(review);
             await _db.SaveChangesAsync();
 
             TempData["Message"] = "Review updated.";
@@ -111,27 +126,87 @@ namespace Hobbies_ITFinalProject.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private async Task PopulateDropdownsAsync(Review? review = null)
+        private async Task<bool> TryApplyFormAsync(Review review, ReviewFormViewModel form)
         {
-            var games = await _db.Games.OrderBy(g => g.Title).ToListAsync();
-            var members = await _db.Members.OrderBy(m => m.Name).ToListAsync();
+            form.GameTitle = form.GameTitle.Trim();
+            form.ReviewerName = form.ReviewerName.Trim();
 
-            ViewBag.Games = new SelectList(games, "Id", "Title", review?.GameId);
-            ViewBag.Reviewers = new SelectList(members, "Id", "Name", review?.MemberId);
+            if (!ModelState.IsValid) return false;
+
+            var game = await _db.Games.FirstOrDefaultAsync(g => g.Title == form.GameTitle);
+
+            if (game is null)
+            {
+                if (string.IsNullOrWhiteSpace(form.DeveloperName))
+                    ModelState.AddModelError(nameof(form.DeveloperName), "Enter the developer for a new game.");
+                if (string.IsNullOrWhiteSpace(form.GenreName))
+                    ModelState.AddModelError(nameof(form.GenreName), "Enter the genre for a new game.");
+                if (form.ReleaseYear is null)
+                    ModelState.AddModelError(nameof(form.ReleaseYear), "Enter the release year for a new game.");
+
+                if (!ModelState.IsValid) return false;
+
+                game = new Game
+                {
+                    Title = form.GameTitle,
+                    Slug = await MakeUniqueSlugAsync(form.GameTitle),
+                    ReleaseYear = form.ReleaseYear!.Value,
+                    Summary = string.IsNullOrWhiteSpace(form.Summary) ? "No description yet." : form.Summary.Trim(),
+                    Developer = await FindOrCreateDeveloperAsync(form.DeveloperName!.Trim()),
+                    Genre = await FindOrCreateGenreAsync(form.GenreName!.Trim())
+                };
+            }
+
+            var member = await _db.Members.FirstOrDefaultAsync(m => m.Name == form.ReviewerName)
+                         ?? new Member { Name = form.ReviewerName };
+
+            if (game.Id != 0 && member.Id != 0)
+            {
+                bool alreadyReviewed = await _db.Reviews.AnyAsync(r =>
+                    r.GameId == game.Id && r.MemberId == member.Id && r.Id != review.Id);
+
+                if (alreadyReviewed)
+                {
+                    ModelState.AddModelError(string.Empty,
+                        $"{member.Name} has already reviewed {game.Title}. Edit that review instead.");
+                    return false;
+                }
+            }
+
+            review.Game = game;
+            review.Member = member;
+            review.Rating = form.Rating;
+            review.HoursPlayed = form.HoursPlayed;
+            review.Comment = form.Comment?.Trim();
+            return true;
         }
 
-        private async Task CheckForDuplicateAsync(Review review)
-        {
-            bool alreadyReviewed = await _db.Reviews.AnyAsync(r =>
-                r.GameId == review.GameId &&
-                r.MemberId == review.MemberId &&
-                r.Id != review.Id);
+        private async Task<Developer> FindOrCreateDeveloperAsync(string name) =>
+            await _db.Developers.FirstOrDefaultAsync(d => d.Name == name) ?? new Developer { Name = name };
 
-            if (alreadyReviewed)
-            {
-                ModelState.AddModelError(string.Empty,
-                    "That person has already reviewed this game. Edit their existing review instead.");
-            }
+        private async Task<Genre> FindOrCreateGenreAsync(string name) =>
+            await _db.Genres.FirstOrDefaultAsync(g => g.Name == name) ?? new Genre { Name = name };
+
+        private async Task<string> MakeUniqueSlugAsync(string title)
+        {
+            var baseSlug = Regex.Replace(title.ToLowerInvariant().Replace("'", ""), "[^a-z0-9]+", "-").Trim('-');
+            if (baseSlug.Length == 0) baseSlug = "game";
+            if (baseSlug.Length > 90) baseSlug = baseSlug[..90];
+
+            var slug = baseSlug;
+            var n = 2;
+            while (await _db.Games.AnyAsync(g => g.Slug == slug))
+                slug = $"{baseSlug}-{n++}";
+
+            return slug;
+        }
+
+        private async Task PopulateSuggestionsAsync()
+        {
+            ViewBag.GameTitles = await _db.Games.OrderBy(g => g.Title).Select(g => g.Title).ToListAsync();
+            ViewBag.ReviewerNames = await _db.Members.OrderBy(m => m.Name).Select(m => m.Name).ToListAsync();
+            ViewBag.DeveloperNames = await _db.Developers.OrderBy(d => d.Name).Select(d => d.Name).ToListAsync();
+            ViewBag.GenreNames = await _db.Genres.OrderBy(g => g.Name).Select(g => g.Name).ToListAsync();
         }
     }
 }

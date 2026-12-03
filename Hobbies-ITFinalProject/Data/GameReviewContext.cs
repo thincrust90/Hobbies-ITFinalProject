@@ -18,6 +18,11 @@ public class GameReviewContext : DbContext
         modelBuilder.Entity<Game>().HasIndex(g => g.Slug).IsUnique();
         modelBuilder.Entity<Review>().HasIndex(r => new { r.GameId, r.MemberId }).IsUnique();
 
+        modelBuilder.Entity<Game>().HasIndex(g => g.Title).IsUnique();
+        modelBuilder.Entity<Member>().HasIndex(m => m.Name).IsUnique();
+        modelBuilder.Entity<Developer>().HasIndex(d => d.Name).IsUnique();
+        modelBuilder.Entity<Genre>().HasIndex(g => g.Name).IsUnique();
+
         SeedData.Apply(modelBuilder);
     }
 }

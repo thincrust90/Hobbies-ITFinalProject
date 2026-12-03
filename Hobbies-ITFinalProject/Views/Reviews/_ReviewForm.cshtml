@@ -1,22 +1,30 @@
-﻿@model Review
+﻿@model ReviewFormViewModel
 
 <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
 <div class="row g-3">
     <div class="col-md-6">
-        <label asp-for="GameId" class="form-label"></label>
-        <select asp-for="GameId" asp-items="ViewBag.Games" class="form-select">
-            <option value="">Choose a game...</option>
-        </select>
-        <span asp-validation-for="GameId" class="text-danger small"></span>
+        <label asp-for="GameTitle" class="form-label"></label>
+        <input asp-for="GameTitle" class="form-control" list="gameTitles" autocomplete="off" placeholder="Start typing a game..." />
+        <datalist id="gameTitles">
+            @foreach (var title in (List<string>)ViewBag.GameTitles)
+            {
+                <option value="@title"></option>
+            }
+        </datalist>
+        <span asp-validation-for="GameTitle" class="text-danger small"></span>
     </div>
 
     <div class="col-md-6">
-        <label asp-for="MemberId" class="form-label"></label>
-        <select asp-for="MemberId" asp-items="ViewBag.Reviewers" class="form-select">
-            <option value="">Who's reviewing?</option>
-        </select>
-        <span asp-validation-for="MemberId" class="text-danger small"></span>
+        <label asp-for="ReviewerName" class="form-label"></label>
+        <input asp-for="ReviewerName" class="form-control" list="reviewerNames" autocomplete="off" placeholder="Who's reviewing?" />
+        <datalist id="reviewerNames">
+            @foreach (var name in (List<string>)ViewBag.ReviewerNames)
+            {
+                <option value="@name"></option>
+            }
+        </datalist>
+        <span asp-validation-for="ReviewerName" class="text-danger small"></span>
     </div>
 
     <div class="col-md-6">
@@ -35,5 +43,52 @@
         <label asp-for="Comment" class="form-label"></label>
         <textarea asp-for="Comment" rows="4" class="form-control" placeholder="What did you think?"></textarea>
         <span asp-validation-for="Comment" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="card bg-light border-0 mt-4">
+    <div class="card-body">
+        <h2 class="h6"><i class="bi bi-plus-square"></i> New game?</h2>
+        <p class="small text-muted mb-3">
+            Only fill these in if your game isn't in the suggestions. They're ignored for games we already have.
+        </p>
+
+        <div class="row g-3">
+            <div class="col-md-5">
+                <label asp-for="DeveloperName" class="form-label"></label>
+                <input asp-for="DeveloperName" class="form-control" list="developerNames" autocomplete="off" />
+                <datalist id="developerNames">
+                    @foreach (var name in (List<string>)ViewBag.DeveloperNames)
+                    {
+                        <option value="@name"></option>
+                    }
+                </datalist>
+                <span asp-validation-for="DeveloperName" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="GenreName" class="form-label"></label>
+                <input asp-for="GenreName" class="form-control" list="genreNames" autocomplete="off" />
+                <datalist id="genreNames">
+                    @foreach (var name in (List<string>)ViewBag.GenreNames)
+                    {
+                        <option value="@name"></option>
+                    }
+                </datalist>
+                <span asp-validation-for="GenreName" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="ReleaseYear" class="form-label"></label>
+                <input asp-for="ReleaseYear" type="number" min="1970" max="2100" class="form-control" />
+                <span asp-validation-for="ReleaseYear" class="text-danger small"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Summary" class="form-label"></label>
+                <textarea asp-for="Summary" rows="2" class="form-control" placeholder="One sentence about the game (optional)"></textarea>
+                <span asp-validation-for="Summary" class="text-danger small"></span>
+            </div>
+        </div>
     </div>
 </div>
