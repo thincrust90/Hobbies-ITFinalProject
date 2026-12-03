@@ -49,8 +49,14 @@ namespace Hobbies_ITFinalProject.Migrations
                         new
                         {
                             Id = 1,
-                            Country = "Country",
-                            Name = "Dev"
+                            Country = "USA",
+                            Name = "Naughty Dog"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Country = "USA",
+                            Name = "AdHoc Studio"
                         });
                 });
 
@@ -120,11 +126,11 @@ namespace Hobbies_ITFinalProject.Migrations
                             DeveloperId = 1,
                             FeaturedByMemberId = 1,
                             GenreId = 1,
-                            ReleaseYear = 2019,
-                            Slug = "link1",
-                            Summary = "sumamry",
-                            Title = "title",
-                            WhyWeLoveIt = "TODO"
+                            ReleaseYear = 2016,
+                            Slug = "uncharted-4",
+                            Summary = "Nathan Drake & friends",
+                            Title = "Uncharted 4",
+                            WhyWeLoveIt = "It's amazing, great visuals, ahead of its time."
                         },
                         new
                         {
@@ -132,11 +138,11 @@ namespace Hobbies_ITFinalProject.Migrations
                             DeveloperId = 2,
                             FeaturedByMemberId = 1,
                             GenreId = 2,
-                            ReleaseYear = 2019,
-                            Slug = "link2",
-                            Summary = "summary",
-                            Title = "title",
-                            WhyWeLoveIt = "TODO"
+                            ReleaseYear = 2025,
+                            Slug = "dispatch",
+                            Summary = "2D style art game , inspired by talltale's story-based gameplay",
+                            Title = "Dispatch",
+                            WhyWeLoveIt = "Amazing."
                         },
                         new
                         {
@@ -144,11 +150,11 @@ namespace Hobbies_ITFinalProject.Migrations
                             DeveloperId = 3,
                             FeaturedByMemberId = 2,
                             GenreId = 3,
-                            ReleaseYear = 2017,
-                            Slug = "link3",
+                            ReleaseYear = 2016,
+                            Slug = "Final-Fantasy-XV",
                             Summary = "summary",
-                            Title = "title",
-                            WhyWeLoveIt = "TODO"
+                            Title = "Final Fantasy XV",
+                            WhyWeLoveIt = "Great story in line with the Final Fantasy series. Great world building, character design, and gameplay. The chapters are split upwell and each section of the game feels unique, important, and transitions well from the previous one. The graphics, environments, and places you find yourself in the game are also diverse and well designed for their time."
                         },
                         new
                         {
@@ -156,10 +162,10 @@ namespace Hobbies_ITFinalProject.Migrations
                             DeveloperId = 4,
                             FeaturedByMemberId = 2,
                             GenreId = 4,
-                            ReleaseYear = 2011,
-                            Slug = "game4-link",
+                            ReleaseYear = 2024,
+                            Slug = "Black-Myth-Wukong",
                             Summary = "summary",
-                            Title = "Game4",
+                            Title = "Black Myth: Wukong",
                             WhyWeLoveIt = "TODO"
                         });
                 });
