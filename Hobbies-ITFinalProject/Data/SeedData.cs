@@ -62,7 +62,7 @@ public static class SeedData
                 Title = "Final Fantasy XV",
                 Slug = "Final-Fantasy-XV",
                 ReleaseYear = 2016,
-                Summary = "summary",
+                Summary = "Platforms include: PlayStation 4, Xbox One and newer models. PC. ",
                 WhyWeLoveIt = "Great story in line with the Final Fantasy series. Great world building, character design, and gameplay. The chapters are split up" +
                 "well and each section of the game feels unique, important, and transitions well from the previous one. The graphics, environments, and places you find yourself in the game are also diverse and well designed for their time.",
                 DeveloperId = 3,
