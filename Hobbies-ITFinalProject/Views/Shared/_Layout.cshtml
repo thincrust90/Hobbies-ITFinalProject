@@ -5,23 +5,23 @@
         currentController == controller && (action is null || currentAction == action) ? "active" : "";
 }
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - 2026 Video Game Reviews</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Hobbies_ITFinalProject.styles.css" asp-append-version="true" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-md navbar-dark site-navbar">
+        <nav class="navbar navbar-expand-md navbar-dark site-navbar mb-4">
             <div class="container">
                 <a class="navbar-brand site-brand" asp-controller="Home" asp-action="Index">
-                    <i class="bi bi-controller"></i> 2026 Video Game Reviews ;
+                    <i class="bi bi-controller"></i> 2026 Video Game Reviews
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                         aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,41 +38,30 @@
                             <a class="nav-link dropdown-toggle @Active("Games")" href="#" role="button"
                                data-bs-toggle="dropdown" aria-expanded="false">Games</a>
                             <ul class="dropdown-menu dropdown-menu-dark">
-                                <li><a class="dropdown-item" asp-controller="Games" asp-action="Details" asp-route-id="game-one">Game One</a></li>
-                                <li><a class="dropdown-item" asp-controller="Games" asp-action="Details" asp-route-id="game-two">Game Two</a></li>
-                                <li><a class="dropdown-item" asp-controller="Games" asp-action="Details" asp-route-id="game-three">Game Three</a></li>
-                                <li><a class="dropdown-item" asp-controller="Games" asp-action="Details" asp-route-id="game-four">Game Four</a></li>
+                                <li><a class="dropdown-item" asp-controller="Games" asp-action="Index">All our picks</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><h6 class="dropdown-header">Aneesh's picks</h6></li>
+                                <li><a class="dropdown-item" asp-controller="Games" asp-action="Details" asp-route-id="persona-5-royal">Persona 5 Royal</a></li>
+                                <li><a class="dropdown-item" asp-controller="Games" asp-action="Details" asp-route-id="outer-wilds">Outer Wilds</a></li>
+                                <li><h6 class="dropdown-header">Alex's picks</h6></li>
+                                <li><a class="dropdown-item" asp-controller="Games" asp-action="Details" asp-route-id="hollow-knight">Hollow Knight</a></li>
+                                <li><a class="dropdown-item" asp-controller="Games" asp-action="Details" asp-route-id="minecraft">Minecraft</a></li>
                             </ul>
                         </li>
-                        <li class="nav-item"><a class="nav-link @Active("Reviews")" asp-controller="Reviews" asp-action="Index">Reviews</a></li>
-                        <li class="nav-item"><a class="nav-link @Active("Home", "About")" asp-controller="Home" asp-action="About">About</a></li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @Active("Reviews")" asp-controller="Reviews" asp-action="Index">Reviews</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @Active("Home", "About")" asp-controller="Home" asp-action="About">About</a>
+                        </li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
 
-  
-    <div class="offcanvas offcanvas-start site-offcanvas" tabindex="-1" id="siteMenu" aria-labelledby="siteMenuLabel">
-        <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="siteMenuLabel">Site Menu</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body">
-            <div class="list-group list-group-flush">
-                <a class="list-group-item list-group-item-action" asp-controller="Home" asp-action="Index">Home</a>
-                <span class="list-group-item menu-heading">Reviews</span>
-                <a class="list-group-item list-group-item-action ps-4" asp-controller="Home" asp-action="Review1">Game Review 1</a>
-                <a class="list-group-item list-group-item-action ps-4" asp-controller="Home" asp-action="Review2">Game Review 2</a>
-                <a class="list-group-item list-group-item-action ps-4" asp-controller="Home" asp-action="Review3">Game Review 3</a>
-                <a class="list-group-item list-group-item-action ps-4" asp-controller="Home" asp-action="Review4">Game Review 4</a>
-                <a class="list-group-item list-group-item-action" asp-controller="Home" asp-action="About">About</a>
-                <a class="list-group-item list-group-item-action" asp-controller="Home" asp-action="Database">Database</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="container">
+    <div class="container flex-grow-1">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>

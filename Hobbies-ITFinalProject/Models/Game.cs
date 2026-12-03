@@ -31,6 +31,8 @@ public class Game
     public int GenreId { get; set; }
     public Genre? Genre { get; set; }
 
+    public string? GameLink { get; set; }
+
     [Display(Name = "Featured By")]
     public int? FeaturedByMemberId { get; set; }
 

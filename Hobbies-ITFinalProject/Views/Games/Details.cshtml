@@ -17,14 +17,21 @@
         {
             <img src="@Url.Content($"~/images/games/{Model.ImageFileName}")" class="img-fluid rounded shadow-sm mb-3" alt="@Model.Title" />
         }
+        else
+        {
+            <div class="cover-placeholder detail-cover rounded shadow-sm mb-3"><i class="bi bi-controller"></i></div>
+        }
         <h1>@Model.Title</h1>
         <p class="lead">@Model.Summary</p>
         @if (Model.FeaturedBy is not null)
         {
             <p class="text-muted"><i class="bi bi-person-heart"></i> Picked by @Model.FeaturedBy.Name</p>
         }
-        <h2 class="h4 mt-4">Why we love it</h2>
-        <p>@Model.WhyWeLoveIt</p>
+        @if (!string.IsNullOrWhiteSpace(Model.WhyWeLoveIt))
+        {
+            <h2 class="h4 mt-4">Why we love it</h2>
+            <p>@Model.WhyWeLoveIt</p>
+        }
     </div>
 
     <div class="col-lg-4">
@@ -44,7 +51,11 @@
         </div>
 
         <h2 class="h5">Our reviews</h2>
-        @foreach (var r in Model.Reviews)
+        @if (!Model.Reviews.Any())
+        {
+            <p class="text-muted">No reviews yet.</p>
+        }
+        @foreach (var r in Model.Reviews.OrderBy(r => r.Member?.Name))
         {
             <div class="card mb-2">
                 <div class="card-body">
@@ -57,5 +68,8 @@
                 </div>
             </div>
         }
+        <a asp-controller="Reviews" asp-action="Create" class="btn btn-outline-primary btn-sm mt-2">
+            <i class="bi bi-plus-circle"></i> Add a review
+        </a>
     </div>
 </div>
