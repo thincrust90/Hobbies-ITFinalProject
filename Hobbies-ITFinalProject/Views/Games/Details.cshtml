@@ -15,7 +15,7 @@
     <div class="col-lg-8">
         @if (Model.ImageFileName is not null)
         {
-            <img src="@Url.Content($"~/images/games/{Model.ImageFileName}")" class="img-fluid rounded shadow-sm mb-3" alt="@Model.Title" />
+            <img src="@Url.Content($"~/images/games/{Model.ImageFileName}")" class="detail-image rounded shadow-sm" alt="@Model.Title" />
         }
         else
         {

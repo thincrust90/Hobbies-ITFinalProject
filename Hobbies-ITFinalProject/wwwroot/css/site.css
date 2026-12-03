@@ -62,3 +62,41 @@ html {
 .hero {
     background: linear-gradient(135deg, var(--pp-dark), var(--pp-accent));
 }
+
+.game-cover {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.detail-image {
+    display: block;
+    max-height: 500px;
+    max-width: 100%;
+    margin: 0 auto 1rem;
+}
+
+.cover-placeholder,
+.avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--pp-dark), var(--pp-accent));
+    color: var(--pp-light);
+}
+
+.cover-placeholder {
+    font-size: 3rem;
+}
+
+.detail-cover {
+    height: 320px;
+    font-size: 5rem;
+}
+
+.avatar-placeholder {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    font-size: 4rem;
+}
