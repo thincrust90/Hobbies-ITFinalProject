@@ -16,7 +16,9 @@ public static class SeedData
 
         mb.Entity<Developer>().HasData(
             new Developer { Id = 1, Name = "Naughty Dog", Country = "USA" },
-            new Developer { Id = 2, Name = "AdHoc Studio", Country = "USA" }
+            new Developer { Id = 2, Name = "AdHoc Studio", Country = "USA" },
+            new Developer { Id = 3, Name = "Square Enix", Country = "Japan" },
+            new Developer { Id = 4, Name = "Game Science", Country = "China" }
             );
 
         mb.Entity<Genre>().HasData(
@@ -40,7 +42,7 @@ public static class SeedData
                 Summary = "Nathan Drake & friends",
                 WhyWeLoveIt = "It's amazing, great visuals, ahead of its time.",
                 DeveloperId = 1,
-                GenreId = 1,
+                GenreId = 7,
                 FeaturedByMemberId = Aneesh
             },
             new Game
@@ -75,10 +77,11 @@ public static class SeedData
                 Title = "Black Myth: Wukong",
                 Slug = "Black-Myth-Wukong",
                 ReleaseYear = 2024,
-                Summary = "summary",
+                Summary = "Platforms include: PlayStation 4, Xbox One and newer models. PC. ",
                 WhyWeLoveIt = "TODO",
+                ImageFileName = "black-myth-wukong.jpg",
                 DeveloperId = 4,
-                GenreId = 4,
+                GenreId = 9,
                 FeaturedByMemberId = Alex
             });
 

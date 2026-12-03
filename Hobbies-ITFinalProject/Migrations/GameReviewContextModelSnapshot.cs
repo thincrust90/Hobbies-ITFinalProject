@@ -57,6 +57,18 @@ namespace Hobbies_ITFinalProject.Migrations
                             Id = 2,
                             Country = "USA",
                             Name = "AdHoc Studio"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Country = "Japan",
+                            Name = "Square Enix"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Country = "China",
+                            Name = "Game Science"
                         });
                 });
 
@@ -125,7 +137,7 @@ namespace Hobbies_ITFinalProject.Migrations
                             Id = 1,
                             DeveloperId = 1,
                             FeaturedByMemberId = 1,
-                            GenreId = 1,
+                            GenreId = 7,
                             ReleaseYear = 2016,
                             Slug = "uncharted-4",
                             Summary = "Nathan Drake & friends",
@@ -161,10 +173,11 @@ namespace Hobbies_ITFinalProject.Migrations
                             Id = 4,
                             DeveloperId = 4,
                             FeaturedByMemberId = 2,
-                            GenreId = 4,
+                            GenreId = 9,
+                            ImageFileName = "black-myth-wukong.jpg",
                             ReleaseYear = 2024,
                             Slug = "Black-Myth-Wukong",
-                            Summary = "summary",
+                            Summary = "Platforms include: PlayStation 4, Xbox One and newer models. PC. ",
                             Title = "Black Myth: Wukong",
                             WhyWeLoveIt = "TODO"
                         });

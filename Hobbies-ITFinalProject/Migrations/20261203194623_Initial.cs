@@ -122,12 +122,29 @@ namespace Hobbies_ITFinalProject.Migrations
             migrationBuilder.InsertData(
                 table: "Developers",
                 columns: new[] { "Id", "Country", "Name" },
-                values: new object[] { 1, "Japan", "Studio A" });
+                values: new object[,]
+                {
+                    { 1, "USA", "Naughty Dog" },
+                    { 2, "USA", "AdHoc Studio" },
+                    { 3, "Japan", "Square Enix" },
+                    { 4, "China", "Game Science" }
+                });
 
             migrationBuilder.InsertData(
                 table: "Genres",
                 columns: new[] { "Id", "Name" },
-                values: new object[] { 1, "RPG" });
+                values: new object[,]
+                {
+                    { 1, "RPG" },
+                    { 2, "Adventure" },
+                    { 3, "Metroidvania" },
+                    { 4, "Sandbox" },
+                    { 5, "Roguelike" },
+                    { 6, "Simulation" },
+                    { 7, "Action-Adventure" },
+                    { 8, "Puzzle" },
+                    { 9, "Action RPG" }
+                });
 
             migrationBuilder.InsertData(
                 table: "Members",
@@ -135,22 +152,36 @@ namespace Hobbies_ITFinalProject.Migrations
                 values: new object[,]
                 {
                     { 1, "Aneesh" },
-                    { 2, "Teammate" }
+                    { 2, "Alex" }
                 });
 
             migrationBuilder.InsertData(
                 table: "Games",
                 columns: new[] { "Id", "DeveloperId", "FeaturedByMemberId", "GenreId", "ImageFileName", "ReleaseYear", "Slug", "Summary", "Title", "WhyWeLoveIt" },
-                values: new object[] { 1, 1, 1, 1, "game-one.jpg", 2020, "game-one", "One-sentence summary.", "Game One", "A paragraph about why." });
+                values: new object[,]
+                {
+                    { 1, 1, 1, 7, null, 2016, "uncharted-4", "Nathan Drake & friends", "Uncharted 4", "It's amazing, great visuals, ahead of its time." },
+                    { 2, 2, 1, 2, null, 2025, "dispatch", "2D style art game , inspired by talltale's story-based gameplay", "Dispatch", "Amazing." },
+                    { 3, 3, 2, 3, null, 2016, "Final-Fantasy-XV", "Platforms include: PlayStation 4, Xbox One and newer models. PC. ", "Final Fantasy XV", "Great story in line with the Final Fantasy series. Great world building, character design, and gameplay. The chapters are split upwell and each section of the game feels unique, important, and transitions well from the previous one. The graphics, environments, and places you find yourself in the game are also diverse and well designed for their time." },
+                    { 4, 4, 2, 9, "black-myth-wukong.jpg", 2024, "Black-Myth-Wukong", "Platforms include: PlayStation 4, Xbox One and newer models. PC. ", "Black Myth: Wukong", "TODO" }
+                });
 
             migrationBuilder.InsertData(
                 table: "Reviews",
                 columns: new[] { "Id", "Comment", "GameId", "HoursPlayed", "MemberId", "Rating" },
                 values: new object[,]
                 {
-                    { 1, "...", 1, 60, 1, 9 },
-                    { 2, "...", 1, 20, 2, 7 }
+                    { 1, "Placeholder", 1, 120, 1, 10 },
+                    { 2, "Placeholder", 1, 45, 2, 8 },
+                    { 3, "Placeholder", 2, 25, 1, 10 },
+                    { 4, "Placeholder", 2, 10, 2, 7 }
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Developers_Name",
+                table: "Developers",
+                column: "Name",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Games_DeveloperId",
@@ -171,6 +202,24 @@ namespace Hobbies_ITFinalProject.Migrations
                 name: "IX_Games_Slug",
                 table: "Games",
                 column: "Slug",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Games_Title",
+                table: "Games",
+                column: "Title",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Genres_Name",
+                table: "Genres",
+                column: "Name",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Members_Name",
+                table: "Members",
+                column: "Name",
                 unique: true);
 
             migrationBuilder.CreateIndex(

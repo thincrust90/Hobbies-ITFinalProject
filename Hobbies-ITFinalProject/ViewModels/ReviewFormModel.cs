@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Hobbies_ITFinalProject.Models;
+namespace Hobbies_ITFinalProject.ViewModels;
 
 public class ReviewFormViewModel
 {

@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Hobbies_ITFinalProject.Migrations
 {
     [DbContext(typeof(GameReviewContext))]
-    [Migration("20261202194129_ReviewerPeoples")]
-    partial class ReviewerPeoples
+    [Migration("20261203194623_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -43,14 +43,35 @@ namespace Hobbies_ITFinalProject.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Name")
+                        .IsUnique();
+
                     b.ToTable("Developers");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
+                            Country = "USA",
+                            Name = "Naughty Dog"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Country = "USA",
+                            Name = "AdHoc Studio"
+                        },
+                        new
+                        {
+                            Id = 3,
                             Country = "Japan",
-                            Name = "Studio A"
+                            Name = "Square Enix"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Country = "China",
+                            Name = "Game Science"
                         });
                 });
 
@@ -108,6 +129,9 @@ namespace Hobbies_ITFinalProject.Migrations
                     b.HasIndex("Slug")
                         .IsUnique();
 
+                    b.HasIndex("Title")
+                        .IsUnique();
+
                     b.ToTable("Games");
 
                     b.HasData(
@@ -116,13 +140,49 @@ namespace Hobbies_ITFinalProject.Migrations
                             Id = 1,
                             DeveloperId = 1,
                             FeaturedByMemberId = 1,
-                            GenreId = 1,
-                            ImageFileName = "game-one.jpg",
-                            ReleaseYear = 2020,
-                            Slug = "game-one",
-                            Summary = "One-sentence summary.",
-                            Title = "Game One",
-                            WhyWeLoveIt = "A paragraph about why."
+                            GenreId = 7,
+                            ReleaseYear = 2016,
+                            Slug = "uncharted-4",
+                            Summary = "Nathan Drake & friends",
+                            Title = "Uncharted 4",
+                            WhyWeLoveIt = "It's amazing, great visuals, ahead of its time."
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DeveloperId = 2,
+                            FeaturedByMemberId = 1,
+                            GenreId = 2,
+                            ReleaseYear = 2025,
+                            Slug = "dispatch",
+                            Summary = "2D style art game , inspired by talltale's story-based gameplay",
+                            Title = "Dispatch",
+                            WhyWeLoveIt = "Amazing."
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DeveloperId = 3,
+                            FeaturedByMemberId = 2,
+                            GenreId = 3,
+                            ReleaseYear = 2016,
+                            Slug = "Final-Fantasy-XV",
+                            Summary = "Platforms include: PlayStation 4, Xbox One and newer models. PC. ",
+                            Title = "Final Fantasy XV",
+                            WhyWeLoveIt = "Great story in line with the Final Fantasy series. Great world building, character design, and gameplay. The chapters are split upwell and each section of the game feels unique, important, and transitions well from the previous one. The graphics, environments, and places you find yourself in the game are also diverse and well designed for their time."
+                        },
+                        new
+                        {
+                            Id = 4,
+                            DeveloperId = 4,
+                            FeaturedByMemberId = 2,
+                            GenreId = 9,
+                            ImageFileName = "black-myth-wukong.jpg",
+                            ReleaseYear = 2024,
+                            Slug = "Black-Myth-Wukong",
+                            Summary = "Platforms include: PlayStation 4, Xbox One and newer models. PC. ",
+                            Title = "Black Myth: Wukong",
+                            WhyWeLoveIt = "TODO"
                         });
                 });
 
@@ -141,6 +201,9 @@ namespace Hobbies_ITFinalProject.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Name")
+                        .IsUnique();
+
                     b.ToTable("Genres");
 
                     b.HasData(
@@ -148,6 +211,46 @@ namespace Hobbies_ITFinalProject.Migrations
                         {
                             Id = 1,
                             Name = "RPG"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Adventure"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Metroidvania"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Sandbox"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Roguelike"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Simulation"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Action-Adventure"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Puzzle"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Action RPG"
                         });
                 });
 
@@ -165,6 +268,9 @@ namespace Hobbies_ITFinalProject.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Members");
 
@@ -218,18 +324,36 @@ namespace Hobbies_ITFinalProject.Migrations
                         new
                         {
                             Id = 1,
-                            Comment = "...",
+                            Comment = "Placeholder",
                             GameId = 1,
-                            HoursPlayed = 60,
+                            HoursPlayed = 120,
                             MemberId = 1,
-                            Rating = 9
+                            Rating = 10
                         },
                         new
                         {
                             Id = 2,
-                            Comment = "...",
+                            Comment = "Placeholder",
                             GameId = 1,
-                            HoursPlayed = 20,
+                            HoursPlayed = 45,
+                            MemberId = 2,
+                            Rating = 8
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Comment = "Placeholder",
+                            GameId = 2,
+                            HoursPlayed = 25,
+                            MemberId = 1,
+                            Rating = 10
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Comment = "Placeholder",
+                            GameId = 2,
+                            HoursPlayed = 10,
                             MemberId = 2,
                             Rating = 7
                         });
