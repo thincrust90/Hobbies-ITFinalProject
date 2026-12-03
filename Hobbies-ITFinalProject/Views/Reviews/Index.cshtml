@@ -3,31 +3,62 @@
     ViewData["Title"] = "Reviews";
 }
 
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle"></i> @message
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <h1 class="h2 mb-0"><i class="bi bi-chat-square-text"></i> Reviews</h1>
-    <form method="get">
-        <select name="memberId" class="form-select" asp-items="ViewBag.Members" onchange="this.form.submit()">
-            <option value="">Everyone</option>
-        </select>
-    </form>
+    <div class="d-flex gap-2">
+        <form method="get">
+            <select name="memberId" class="form-select" asp-items="ViewBag.Members" onchange="this.form.submit()" aria-label="Filter by reviewer">
+                <option value="">Everyone</option>
+            </select>
+        </form>
+        <a asp-action="Create" class="btn btn-primary text-nowrap"><i class="bi bi-plus-circle"></i> Add review</a>
+    </div>
 </div>
 
 <div class="card shadow-sm">
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
             <thead class="table-dark">
-                <tr><th>Game</th><th>Genre</th><th>Reviewer</th><th>Rating</th><th>Hours</th><th>Comment</th></tr>
+                <tr>
+                    <th>Game</th>
+                    <th>Genre</th>
+                    <th>Reviewer</th>
+                    <th>Rating</th>
+                    <th>Hours</th>
+                    <th>Comment</th>
+                    <th class="text-end">Actions</th>
+                </tr>
             </thead>
             <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted py-4">No reviews yet.</td></tr>
+                }
                 @foreach (var r in Model)
                 {
                     <tr>
                         <td><a asp-controller="Games" asp-action="Details" asp-route-id="@r.Game?.Slug" class="fw-semibold">@r.Game?.Title</a></td>
                         <td><span class="badge text-bg-secondary">@r.Game?.Genre?.Name</span></td>
                         <td>@r.Member?.Name</td>
-                        <td><i class="bi bi-star-fill text-warning"></i> @r.Rating/10</td>
+                        <td class="text-nowrap"><i class="bi bi-star-fill text-warning"></i> @r.Rating/10</td>
                         <td>@r.HoursPlayed</td>
                         <td class="small text-muted">@r.Comment</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary" title="Edit">
+                                <i class="bi bi-pencil"></i><span class="visually-hidden">Edit</span>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@r.Id" class="btn btn-sm btn-outline-danger" title="Delete">
+                                <i class="bi bi-trash"></i><span class="visually-hidden">Delete</span>
+                            </a>
+                        </td>
                     </tr>
                 }
             </tbody>

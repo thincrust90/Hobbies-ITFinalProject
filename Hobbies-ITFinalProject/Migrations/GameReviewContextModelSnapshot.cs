@@ -46,8 +46,8 @@ namespace Hobbies_ITFinalProject.Migrations
                         new
                         {
                             Id = 1,
-                            Country = "Japan",
-                            Name = "Studio A"
+                            Country = "Country",
+                            Name = "Dev"
                         });
                 });
 
@@ -114,12 +114,47 @@ namespace Hobbies_ITFinalProject.Migrations
                             DeveloperId = 1,
                             FeaturedByMemberId = 1,
                             GenreId = 1,
-                            ImageFileName = "game-one.jpg",
-                            ReleaseYear = 2020,
-                            Slug = "game-one",
-                            Summary = "One-sentence summary.",
-                            Title = "Game One",
-                            WhyWeLoveIt = "A paragraph about why."
+                            ReleaseYear = 2019,
+                            Slug = "link1",
+                            Summary = "sumamry",
+                            Title = "title",
+                            WhyWeLoveIt = "TODO"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DeveloperId = 2,
+                            FeaturedByMemberId = 1,
+                            GenreId = 2,
+                            ReleaseYear = 2019,
+                            Slug = "link2",
+                            Summary = "summary",
+                            Title = "title",
+                            WhyWeLoveIt = "TODO"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DeveloperId = 3,
+                            FeaturedByMemberId = 2,
+                            GenreId = 3,
+                            ReleaseYear = 2017,
+                            Slug = "link3",
+                            Summary = "summary",
+                            Title = "title",
+                            WhyWeLoveIt = "TODO"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            DeveloperId = 4,
+                            FeaturedByMemberId = 2,
+                            GenreId = 4,
+                            ReleaseYear = 2011,
+                            Slug = "game4-link",
+                            Summary = "summary",
+                            Title = "Game4",
+                            WhyWeLoveIt = "TODO"
                         });
                 });
 
@@ -145,6 +180,46 @@ namespace Hobbies_ITFinalProject.Migrations
                         {
                             Id = 1,
                             Name = "RPG"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Adventure"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Metroidvania"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Sandbox"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Roguelike"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Simulation"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Action-Adventure"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Puzzle"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Action RPG"
                         });
                 });
 
@@ -215,18 +290,36 @@ namespace Hobbies_ITFinalProject.Migrations
                         new
                         {
                             Id = 1,
-                            Comment = "...",
+                            Comment = "Placeholder",
                             GameId = 1,
-                            HoursPlayed = 60,
+                            HoursPlayed = 120,
                             MemberId = 1,
-                            Rating = 9
+                            Rating = 10
                         },
                         new
                         {
                             Id = 2,
-                            Comment = "...",
+                            Comment = "Placeholder",
                             GameId = 1,
-                            HoursPlayed = 20,
+                            HoursPlayed = 45,
+                            MemberId = 2,
+                            Rating = 8
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Comment = "Placeholder",
+                            GameId = 2,
+                            HoursPlayed = 25,
+                            MemberId = 1,
+                            Rating = 10
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Comment = "Placeholder",
+                            GameId = 2,
+                            HoursPlayed = 10,
                             MemberId = 2,
                             Rating = 7
                         });

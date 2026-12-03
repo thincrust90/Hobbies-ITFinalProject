@@ -33,26 +33,24 @@ public static class SeedData
             {
                 Id = 1,
                 Title = "title",
-                Slug = "link-link",
+                Slug = "link1",
                 ReleaseYear = 2019,
                 Summary = "sumamry",
                 WhyWeLoveIt = "TODO",
                 DeveloperId = 1,
                 GenreId = 1,
-                GameLink = "https://www.google.com",
                 FeaturedByMemberId = Aneesh
             },
             new Game
             {
                 Id = 2,
                 Title = "title",
-                Slug = "link-link",
+                Slug = "link2",
                 ReleaseYear = 2019,
                 Summary = "summary",
                 WhyWeLoveIt = "TODO",
                 DeveloperId = 2,
                 GenreId = 2,
-                GameLink = "https://www.google.com",
                 FeaturedByMemberId = Aneesh
             },
 
@@ -60,13 +58,12 @@ public static class SeedData
             {
                 Id = 3,
                 Title = "title",
-                Slug = "link-link",
+                Slug = "link3",
                 ReleaseYear = 2017,
                 Summary = "summary",
                 WhyWeLoveIt = "TODO",
                 DeveloperId = 3,
                 GenreId = 3,
-                GameLink = "https://www.google.com",
                 FeaturedByMemberId = Alex
             },
             new Game
@@ -79,7 +76,6 @@ public static class SeedData
                 WhyWeLoveIt = "TODO",
                 DeveloperId = 4,
                 GenreId = 4,
-                GameLink = "https://www.google.com",
                 FeaturedByMemberId = Alex
             });
 
