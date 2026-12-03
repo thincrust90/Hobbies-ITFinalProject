@@ -1,5 +1,6 @@
 ﻿using Hobbies_ITFinalProject.Data;
 using Hobbies_ITFinalProject.ViewModels;
+using Hobbies_ITFinalProject.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
