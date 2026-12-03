@@ -57,11 +57,12 @@ public static class SeedData
             new Game
             {
                 Id = 3,
-                Title = "title",
-                Slug = "link3",
-                ReleaseYear = 2017,
+                Title = "Final Fantasy XV",
+                Slug = "Final-Fantasy-XV",
+                ReleaseYear = 2016,
                 Summary = "summary",
-                WhyWeLoveIt = "TODO",
+                WhyWeLoveIt = "Great story in line with the Final Fantasy series. Great world building, character design, and gameplay. The chapters are split up" +
+                "well and each section of the game feels unique, important, and transitions well from the previous one. The graphics, environments, and places you find yourself in the game are also diverse and well designed for their time.",
                 DeveloperId = 3,
                 GenreId = 3,
                 FeaturedByMemberId = Alex
@@ -69,9 +70,9 @@ public static class SeedData
             new Game
             {
                 Id = 4,
-                Title = "Game4",
-                Slug = "game4-link",
-                ReleaseYear = 2011,
+                Title = "Black Myth: Wukong",
+                Slug = "Black-Myth-Wukong",
+                ReleaseYear = 2024,
                 Summary = "summary",
                 WhyWeLoveIt = "TODO",
                 DeveloperId = 4,
