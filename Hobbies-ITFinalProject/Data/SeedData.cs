@@ -41,7 +41,7 @@ public static class SeedData
                 ReleaseYear = 2016,
                 Summary = "Nathan Drake & friends",
                 WhyWeLoveIt = "It's amazing, great visuals, ahead of its time.",
-                ImageFileName = "unchartedFour.png",
+                ImageFileName = "unchartedFour.jpg",
                 DeveloperId = 1,
                 GenreId = 7,
                 FeaturedByMemberId = Aneesh
@@ -69,7 +69,7 @@ public static class SeedData
                 Summary = "Platforms include: PlayStation 4, Xbox One and newer models. PC. ",
                 WhyWeLoveIt = "Great story in line with the Final Fantasy series. Great world building, character design, and gameplay. The chapters are split up" +
                 "well and each section of the game feels unique, important, and transitions well from the previous one. The graphics, environments, and places you find yourself in the game are also diverse and well designed for their time.",
-                ImageFileName = "finalFantasyXV.jng",
+                ImageFileName = "finalFantasyXV.jpg",
                 DeveloperId = 3,
                 GenreId = 3,
                 FeaturedByMemberId = Alex
