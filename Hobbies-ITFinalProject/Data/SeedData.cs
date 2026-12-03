@@ -15,7 +15,9 @@ public static class SeedData
             new Member { Id = Alex, Name = "Alex" });
 
         mb.Entity<Developer>().HasData(
-            new Developer { Id = 1, Name = "Dev", Country = "Country" });
+            new Developer { Id = 1, Name = "Naughty Dog", Country = "USA" },
+            new Developer { Id = 2, Name = "AdHoc Studio", Country = "USA" }
+            );
 
         mb.Entity<Genre>().HasData(
             new Genre { Id = 1, Name = "RPG" },
@@ -32,11 +34,11 @@ public static class SeedData
             new Game
             {
                 Id = 1,
-                Title = "title",
-                Slug = "link1",
-                ReleaseYear = 2019,
-                Summary = "sumamry",
-                WhyWeLoveIt = "TODO",
+                Title = "Uncharted 4",
+                Slug = "uncharted-4",
+                ReleaseYear = 2016,
+                Summary = "Nathan Drake & friends",
+                WhyWeLoveIt = "It's amazing, great visuals, ahead of its time.",
                 DeveloperId = 1,
                 GenreId = 1,
                 FeaturedByMemberId = Aneesh
@@ -44,11 +46,11 @@ public static class SeedData
             new Game
             {
                 Id = 2,
-                Title = "title",
-                Slug = "link2",
-                ReleaseYear = 2019,
-                Summary = "summary",
-                WhyWeLoveIt = "TODO",
+                Title = "Dispatch",
+                Slug = "dispatch",
+                ReleaseYear = 2025,
+                Summary = "2D style art game , inspired by talltale's story-based gameplay",
+                WhyWeLoveIt = "Amazing.",
                 DeveloperId = 2,
                 GenreId = 2,
                 FeaturedByMemberId = Aneesh
