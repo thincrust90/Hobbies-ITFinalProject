@@ -1,4 +1,5 @@
 ﻿using Hobbies_ITFinalProject.Data;
+using Hobbies_ITFinalProject.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,15 +13,27 @@ namespace Hobbies_ITFinalProject.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var featured = await _db.Games
+            var games = await _db.Games
                 .Include(g => g.Genre)
                 .Include(g => g.FeaturedBy)
-                .Where(g => g.FeaturedByMemberId != null)
-                .OrderBy(g => g.FeaturedByMemberId).ThenBy(g => g.Title)
+                .Include(g => g.Reviews)
                 .AsNoTracking()
                 .ToListAsync();
 
-            return View(featured);
+            var model = new GamesIndexViewModel
+            {
+                Featured = games
+                    .Where(g => g.FeaturedByMemberId != null)
+                    .OrderBy(g => g.FeaturedByMemberId).ThenBy(g => g.Title)
+                    .ToList(),
+
+                MoreGames = games
+                    .Where(g => g.FeaturedByMemberId == null)
+                    .OrderBy(g => g.Title)
+                    .ToList()
+            };
+
+            return View(model);
         }
 
         public async Task<IActionResult> Details(string id)
