@@ -81,7 +81,7 @@ public static class SeedData
                 Slug = "Black-Myth-Wukong",
                 ReleaseYear = 2024,
                 Summary = "Platforms include: PlayStation 4, Xbox One and newer models. PC. ",
-                WhyWeLoveIt = "TODO",
+                WhyWeLoveIt = "Nice relaxed game with beautiful visuals. Great attention and effort put into the world design and Chinese mythology. Plenty of lore and information to read about in the game. Not a super hard game that gives a easy playthrough allowing the game to focus on storytelling and visuals. ",
                 ImageFileName = "black-myth-wukong-cover.png",
                 DeveloperId = 4,
                 GenreId = 9,
@@ -90,8 +90,8 @@ public static class SeedData
 
         mb.Entity<Review>().HasData(
             new Review { Id = 1, GameId = 1, MemberId = Aneesh, Rating = 10, HoursPlayed = 120, Comment = "Placeholder" },
-            new Review { Id = 2, GameId = 3, MemberId = Alex, Rating = 8, HoursPlayed = 45, Comment = "Placeholder"},
+            new Review { Id = 2, GameId = 3, MemberId = Alex, Rating = 8, HoursPlayed = 45, Comment = "Fantastic world building and expansion within the Final Fantasy franchise."},
             new Review { Id = 3, GameId = 2, MemberId = Aneesh, Rating = 10, HoursPlayed = 25, Comment = "Placeholder"},
-            new Review { Id = 4, GameId = 4, MemberId = Alex, Rating = 7, HoursPlayed = 10, Comment = "Placeholder"});
+            new Review { Id = 4, GameId = 4, MemberId = Alex, Rating = 8, HoursPlayed = 10, Comment = "Great visuals and focus on culture!"});
     }
 }
