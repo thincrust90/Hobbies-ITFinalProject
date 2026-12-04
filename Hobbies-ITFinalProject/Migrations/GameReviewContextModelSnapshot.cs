@@ -143,7 +143,7 @@ namespace Hobbies_ITFinalProject.Migrations
                             Slug = "uncharted-4",
                             Summary = "Nathan Drake & friends",
                             Title = "Uncharted 4",
-                            WhyWeLoveIt = "It's amazing, great visuals, ahead of its time."
+                            WhyWeLoveIt = "It's amazing, great visuals, ahead of its time. The story is engaging and the characters are well-developed. The gameplay is also very satisfying. Everything about it is just fantastic."
                         },
                         new
                         {
@@ -154,7 +154,7 @@ namespace Hobbies_ITFinalProject.Migrations
                             ImageFileName = "dispatch.png",
                             ReleaseYear = 2025,
                             Slug = "dispatch",
-                            Summary = "2D style art game , inspired by talltale's story-based gameplay",
+                            Summary = "2D style art game, inspired by telltale's story-based create-your-own-adventure format. The game is based in the near future, where the protagonist is a retired superhero who retires and now works for a dispatch network of superheros.",
                             Title = "Dispatch",
                             WhyWeLoveIt = "Amazing."
                         },
@@ -334,7 +334,7 @@ namespace Hobbies_ITFinalProject.Migrations
                         {
                             Id = 2,
                             Comment = "Placeholder",
-                            GameId = 1,
+                            GameId = 3,
                             HoursPlayed = 45,
                             MemberId = 2,
                             Rating = 8
@@ -352,7 +352,7 @@ namespace Hobbies_ITFinalProject.Migrations
                         {
                             Id = 4,
                             Comment = "Placeholder",
-                            GameId = 2,
+                            GameId = 4,
                             HoursPlayed = 10,
                             MemberId = 2,
                             Rating = 7

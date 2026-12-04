@@ -90,8 +90,8 @@ public static class SeedData
 
         mb.Entity<Review>().HasData(
             new Review { Id = 1, GameId = 1, MemberId = Aneesh, Rating = 10, HoursPlayed = 120, Comment = "Placeholder" },
-            new Review { Id = 2, GameId = 1, MemberId = Alex, Rating = 8, HoursPlayed = 45, Comment = "Placeholder"},
+            new Review { Id = 2, GameId = 3, MemberId = Alex, Rating = 8, HoursPlayed = 45, Comment = "Placeholder"},
             new Review { Id = 3, GameId = 2, MemberId = Aneesh, Rating = 10, HoursPlayed = 25, Comment = "Placeholder"},
-            new Review { Id = 4, GameId = 2, MemberId = Alex, Rating = 7, HoursPlayed = 10, Comment = "Placeholder"});
+            new Review { Id = 4, GameId = 4, MemberId = Alex, Rating = 7, HoursPlayed = 10, Comment = "Placeholder"});
     }
 }
