@@ -39,7 +39,7 @@ public static class SeedData
                 Title = "Uncharted 4",
                 Slug = "uncharted-4",
                 ReleaseYear = 2016,
-                Summary = "Nathan Drake & friends",
+                Summary = "Nathan Drake's fourth adventure.",
                 WhyWeLoveIt = "It's amazing, great visuals, ahead of its time. The story is engaging and the characters are well-developed. The gameplay is also very satisfying. Everything about it is just fantastic.",
                 ImageFileName = "unchartedFour.jpg",
                 DeveloperId = 1,
@@ -64,7 +64,7 @@ public static class SeedData
             {
                 Id = 3,
                 Title = "Final Fantasy XV",
-                Slug = "Final-Fantasy-XV",
+                Slug = "final-fantasy-xv",
                 ReleaseYear = 2016,
                 Summary = "Platforms include: PlayStation 4, Xbox One and newer models. PC. ",
                 WhyWeLoveIt = "Great story in line with the Final Fantasy series. Great world building, character design, and gameplay. The chapters are split up" +
@@ -78,7 +78,7 @@ public static class SeedData
             {
                 Id = 4,
                 Title = "Black Myth: Wukong",
-                Slug = "Black-Myth-Wukong",
+                Slug = "Black-myth-wukong",
                 ReleaseYear = 2024,
                 Summary = "Platforms include: PlayStation 4, Xbox One and newer models. PC. ",
                 WhyWeLoveIt = "Nice relaxed game with beautiful visuals. Great attention and effort put into the world design and Chinese mythology. Plenty of lore and information to read about in the game. Not a super hard game that gives a easy playthrough allowing the game to focus on storytelling and visuals. ",
@@ -89,9 +89,9 @@ public static class SeedData
             });
 
         mb.Entity<Review>().HasData(
-            new Review { Id = 1, GameId = 1, MemberId = Aneesh, Rating = 10, HoursPlayed = 120, Comment = "Placeholder" },
+            new Review { Id = 1, GameId = 1, MemberId = Aneesh, Rating = 10, HoursPlayed = 120, Comment = "Amazing visual storytelling and narrative." },
             new Review { Id = 2, GameId = 3, MemberId = Alex, Rating = 8, HoursPlayed = 45, Comment = "Fantastic world building and expansion within the Final Fantasy franchise."},
-            new Review { Id = 3, GameId = 2, MemberId = Aneesh, Rating = 10, HoursPlayed = 25, Comment = "Placeholder"},
+            new Review { Id = 3, GameId = 2, MemberId = Aneesh, Rating = 10, HoursPlayed = 25, Comment = "Great storytelling, would play again & again."},
             new Review { Id = 4, GameId = 4, MemberId = Alex, Rating = 8, HoursPlayed = 10, Comment = "Great visuals and focus on culture!"});
     }
 }

@@ -141,7 +141,7 @@ namespace Hobbies_ITFinalProject.Migrations
                             ImageFileName = "unchartedFour.jpg",
                             ReleaseYear = 2016,
                             Slug = "uncharted-4",
-                            Summary = "Nathan Drake & friends",
+                            Summary = "Nathan Drake's fourth adventure.",
                             Title = "Uncharted 4",
                             WhyWeLoveIt = "It's amazing, great visuals, ahead of its time. The story is engaging and the characters are well-developed. The gameplay is also very satisfying. Everything about it is just fantastic."
                         },
@@ -166,7 +166,7 @@ namespace Hobbies_ITFinalProject.Migrations
                             GenreId = 3,
                             ImageFileName = "finalFantasyXV.jpg",
                             ReleaseYear = 2016,
-                            Slug = "Final-Fantasy-XV",
+                            Slug = "final-fantasy-xv",
                             Summary = "Platforms include: PlayStation 4, Xbox One and newer models. PC. ",
                             Title = "Final Fantasy XV",
                             WhyWeLoveIt = "Great story in line with the Final Fantasy series. Great world building, character design, and gameplay. The chapters are split upwell and each section of the game feels unique, important, and transitions well from the previous one. The graphics, environments, and places you find yourself in the game are also diverse and well designed for their time."
@@ -179,10 +179,10 @@ namespace Hobbies_ITFinalProject.Migrations
                             GenreId = 9,
                             ImageFileName = "black-myth-wukong-cover.png",
                             ReleaseYear = 2024,
-                            Slug = "Black-Myth-Wukong",
+                            Slug = "Black-myth-wukong",
                             Summary = "Platforms include: PlayStation 4, Xbox One and newer models. PC. ",
                             Title = "Black Myth: Wukong",
-                            WhyWeLoveIt = "TODO"
+                            WhyWeLoveIt = "Nice relaxed game with beautiful visuals. Great attention and effort put into the world design and Chinese mythology. Plenty of lore and information to read about in the game. Not a super hard game that gives a easy playthrough allowing the game to focus on storytelling and visuals. "
                         });
                 });
 
@@ -324,7 +324,7 @@ namespace Hobbies_ITFinalProject.Migrations
                         new
                         {
                             Id = 1,
-                            Comment = "Placeholder",
+                            Comment = "Amazing visual storytelling and narrative.",
                             GameId = 1,
                             HoursPlayed = 120,
                             MemberId = 1,
@@ -333,7 +333,7 @@ namespace Hobbies_ITFinalProject.Migrations
                         new
                         {
                             Id = 2,
-                            Comment = "Placeholder",
+                            Comment = "Fantastic world building and expansion within the Final Fantasy franchise.",
                             GameId = 3,
                             HoursPlayed = 45,
                             MemberId = 2,
@@ -342,7 +342,7 @@ namespace Hobbies_ITFinalProject.Migrations
                         new
                         {
                             Id = 3,
-                            Comment = "Placeholder",
+                            Comment = "Great storytelling, would play again & again.",
                             GameId = 2,
                             HoursPlayed = 25,
                             MemberId = 1,
@@ -351,11 +351,11 @@ namespace Hobbies_ITFinalProject.Migrations
                         new
                         {
                             Id = 4,
-                            Comment = "Placeholder",
+                            Comment = "Great visuals and focus on culture!",
                             GameId = 4,
                             HoursPlayed = 10,
                             MemberId = 2,
-                            Rating = 7
+                            Rating = 8
                         });
                 });
 
